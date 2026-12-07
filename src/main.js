@@ -1,11 +1,16 @@
 const popBlooms = document.querySelector('.pop-blooms');
 const bloomButtons = document.querySelectorAll('.sticker');
 const nicoleButton = document.querySelector('.last-name');
+const sydneyButton = document.querySelector('.first-name');
+const sideBouquet = document.querySelector('.side-bouquet');
 const groundFlowers = document.querySelector('.ground-flowers');
 let resetTimer;
 let flowersTimer;
 let hideTimer;
 let pressTimer;
+let bouquetTimer;
+let bouquetHideTimer;
+let sydneyPressTimer;
 
 function popAroundNicole() {
   window.clearTimeout(resetTimer);
@@ -44,3 +49,28 @@ function popFlowers() {
 }
 
 nicoleButton.addEventListener('click', popFlowers);
+
+function popSideBouquet() {
+  window.clearTimeout(bouquetTimer);
+  window.clearTimeout(bouquetHideTimer);
+  window.clearTimeout(sydneyPressTimer);
+  sydneyButton.classList.remove('is-pressed');
+  sideBouquet.classList.remove('is-visible');
+  sideBouquet.classList.remove('is-hiding');
+  void sideBouquet.offsetWidth;
+  sydneyButton.classList.add('is-pressed');
+  sideBouquet.classList.add('is-visible');
+
+  sydneyPressTimer = window.setTimeout(() => {
+    sydneyButton.classList.remove('is-pressed');
+  }, 560);
+  bouquetTimer = window.setTimeout(() => {
+    sideBouquet.classList.remove('is-visible');
+    sideBouquet.classList.add('is-hiding');
+    bouquetHideTimer = window.setTimeout(() => {
+      sideBouquet.classList.remove('is-hiding');
+    }, 700);
+  }, 1800);
+}
+
+sydneyButton.addEventListener('click', popSideBouquet);

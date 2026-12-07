@@ -63,6 +63,10 @@ h1 {
 .first-name {
   line-height: 1.18;
   padding-bottom: 0.1em;
+  padding-right: 0;
+  padding-left: 0;
+  border: 0;
+  background-color: transparent;
   background-image: linear-gradient(
     105deg,
     #1d2416 0%,
@@ -71,6 +75,25 @@ h1 {
     #1d2416 62%,
     #1d2416 100%
   );
+  font: inherit;
+  line-height: 1.18;
+  appearance: none;
+  cursor: pointer;
+  transition: scale 160ms ease;
+}
+
+.first-name:hover {
+  scale: 1.035;
+}
+
+.first-name:active {
+  scale: 0.94;
+}
+
+.first-name:focus-visible {
+  outline: 3px solid #718b51;
+  outline-offset: 6px;
+  border-radius: 0.1em;
 }
 
 .last-name {
@@ -121,6 +144,84 @@ h1 {
   line-height: 0.88;
 }
 
+.side-bouquet {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.12rem);
+  z-index: 4;
+  width: clamp(5rem, 7vw, 6.5rem);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(14px) scale(0.25) rotate(12deg);
+  transform-origin: 28% 70%;
+  visibility: hidden;
+}
+
+.side-bouquet.is-visible {
+  opacity: 1;
+  visibility: visible;
+  animation: side-bouquet-pop 680ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.side-bouquet.is-hiding {
+  visibility: visible;
+  animation: side-bouquet-dismiss 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.side-bouquet-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.side-bouquet-stem {
+  fill: none;
+  stroke: #668d4d;
+  stroke-linecap: round;
+  stroke-width: 3.5;
+}
+
+.side-bouquet-leaf {
+  fill: #8eb261;
+  stroke: #668d4d;
+  stroke-width: 1.2;
+}
+
+.side-bouquet-petals {
+  stroke: rgba(68, 51, 46, 0.15);
+  stroke-width: 1.3;
+}
+
+.side-bouquet-petals--pink {
+  fill: #ed5b75;
+}
+
+.side-bouquet-petals--purple {
+  fill: #a977e8;
+}
+
+.side-bouquet-petals--yellow {
+  fill: #ffca44;
+}
+
+.side-bouquet-center {
+  fill: #ffda65;
+  stroke: rgba(68, 51, 46, 0.16);
+  stroke-width: 1.2;
+}
+
+.side-bouquet-wrap {
+  fill: #fff0aa;
+  stroke: #d3a855;
+  stroke-width: 2;
+}
+
+.side-bouquet-ribbon {
+  fill: #ff9679;
+  stroke: #d76758;
+  stroke-width: 1.5;
+}
+
 .ground-flowers {
   position: absolute;
   bottom: 0;
@@ -158,6 +259,7 @@ h1 {
   animation: flower-retract 620ms cubic-bezier(0.55, 0, 0.8, 0.25) both;
 }
 
+.first-name.is-pressed,
 .last-name.is-pressed {
   animation: press-bounce 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
@@ -263,7 +365,7 @@ h1 {
 }
 
 .sticker--right {
-  top: 55%;
+  top: 62%;
   right: 17%;
 }
 
@@ -414,6 +516,35 @@ h1 {
   }
 }
 
+@keyframes side-bouquet-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(14px) scale(0.25) rotate(12deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-4px) scale(1.12) rotate(-5deg);
+  }
+  82% {
+    transform: translateY(-50%) scale(0.94) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(0);
+  }
+}
+
+@keyframes side-bouquet-dismiss {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(14px) scale(0.25) rotate(12deg);
+  }
+}
+
 @keyframes flower-sprout {
   0% {
     opacity: 0;
@@ -483,6 +614,11 @@ h1 {
     font-size: clamp(4.7rem, 19vw, 6rem);
   }
 
+  .side-bouquet {
+    width: clamp(3.5rem, 15vw, 4.2rem);
+    left: calc(100% + 0.05rem);
+  }
+
   .sticker--top {
     top: 12%;
     left: calc(52% - var(--size) / 2);
@@ -503,7 +639,7 @@ h1 {
   }
 
   .sticker--right {
-    top: 52%;
+    top: 62%;
     right: 3%;
     --size: 68px !important;
   }
@@ -533,8 +669,22 @@ h1 {
     transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
   }
 
+  .first-name.is-pressed,
   .last-name.is-pressed {
     animation: none;
+  }
+
+  .side-bouquet.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .side-bouquet.is-hiding {
+    animation: none;
+    opacity: 0;
+    transform: translateY(-50%) translateX(14px) scale(0.25);
+    visibility: hidden;
   }
 
   .ground-flowers.is-visible .ground-flower {
