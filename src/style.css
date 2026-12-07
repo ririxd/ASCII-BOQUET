@@ -25,6 +25,36 @@ body {
   background: #000;
 }
 
+.name-backdrop {
+  position: absolute;
+  z-index: 1;
+  top: 39%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4rem, 16vw, 13rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(255, 135, 213, 0.55);
+  text-shadow: 0 0 18px rgba(255, 69, 202, 0.5), 0 0 48px rgba(157, 99, 255, 0.35);
+  animation: name-glow 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes name-glow {
+  0%, 100% {
+    opacity: 0.55;
+    filter: brightness(0.85);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+}
+
 #bouquet {
   position: absolute;
   inset: 0;
