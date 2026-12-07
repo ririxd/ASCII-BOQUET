@@ -32,10 +32,10 @@ body {
   left: 50%;
   transform: translate(-50%, -50%);
   color: transparent;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
   font-size: clamp(4rem, 16vw, 13rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  font-style: italic;
   line-height: 1;
   white-space: nowrap;
   -webkit-text-stroke: 1px rgba(255, 135, 213, 0.55);

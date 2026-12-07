@@ -185,6 +185,61 @@ function drawLeaf(a, b, c, color, progress) {
   ctx.restore();
 }
 
+function drawNameWriting(elapsed, geom) {
+  const delay = 3000;
+  const duration = 1700;
+  const progress = Math.min(1, Math.max(0, (elapsed - delay) / duration));
+  if (progress <= 0) return;
+
+  let fontSize = Math.min(208, Math.max(64, width * 0.16));
+  ctx.save();
+  ctx.font = `italic 700 ${fontSize}px "Segoe Script", "Brush Script MT", cursive`;
+  const textWidth = ctx.measureText('Sydney').width;
+  if (textWidth > width * 0.88) {
+    fontSize *= (width * 0.88) / textWidth;
+    ctx.font = `italic 700 ${fontSize}px "Segoe Script", "Brush Script MT", cursive`;
+  }
+
+  const measuredWidth = ctx.measureText('Sydney').width;
+  const x = (width - measuredWidth) / 2;
+  const y = height * 0.39;
+  const revealedWidth = measuredWidth * progress;
+
+  ctx.beginPath();
+  ctx.rect(x - 8, y - fontSize, revealedWidth + 16, fontSize * 2);
+  ctx.clip();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff4ff';
+  ctx.strokeStyle = '#ff87d5';
+  ctx.lineWidth = Math.max(1.5, geom.s * 1.8);
+  ctx.shadowColor = '#ff45ca';
+  ctx.shadowBlur = 24;
+  ctx.fillText('Sydney', x, y);
+  ctx.strokeText('Sydney', x, y);
+  ctx.restore();
+
+  if (progress < 1) {
+    const head = { x: x + revealedWidth, y };
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#ff87d5';
+    ctx.shadowColor = '#ff45ca';
+    ctx.shadowBlur = 20;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(head.x - 42 * geom.s, head.y);
+    ctx.lineTo(head.x, head.y);
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.shadowBlur = 30;
+    ctx.beginPath();
+    ctx.arc(head.x, head.y, 3.5 * geom.s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 function drawShootingStar(star, elapsed) {
   const duration = star.duration;
   const t = (elapsed - star.delay) / duration;
@@ -267,6 +322,8 @@ function animate(time) {
     ctx.arc(x, y, 1 + pulse * 1.2, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  drawNameWriting(elapsed, geom);
 
   geom.stems.forEach((stem, i) => {
     const progress = Math.min(1, Math.max(0, (elapsed - 350 - i * 420) / 1500));
